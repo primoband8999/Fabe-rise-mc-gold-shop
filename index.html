@@ -21,13 +21,13 @@ body {
 
 header {
   text-align: center;
-  padding: 35px 15px;
+  padding: 40px 15px;
   background: linear-gradient(135deg,#210d38,#6425a0,#170c29);
   border-bottom: 2px solid #b45cff;
 }
 
 header h1 {
-  font-size: 32px;
+  font-size: 34px;
   color: #e5baff;
   text-shadow: 0 0 15px #b45cff;
 }
@@ -88,6 +88,12 @@ h2 {
   padding: 22px 12px;
   text-align: center;
   box-shadow: 0 0 12px #7229a033;
+  transition: .2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #c77aff;
 }
 
 .card h3 {
@@ -98,6 +104,13 @@ h2 {
 .card p {
   color: #d2c0df;
   margin-bottom: 15px;
+}
+
+.rank-card {
+  min-height: 135px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 button {
@@ -143,15 +156,26 @@ input {
   text-align: center;
   background: #241333;
   border: 1px solid #a34ce0;
-  padding: 25px 15px;
+  padding: 30px 15px;
   border-radius: 15px;
 }
 
 #serverIP {
   color: #e3b9ff;
-  font-size: 18px;
-  margin: 15px 0;
-  overflow-wrap: anywhere;
+  font-size: 22px;
+  margin: 18px 0;
+  font-weight: bold;
+}
+
+.soon {
+  display: inline-block;
+  color: #e5baff;
+  border: 1px solid #a34ce0;
+  background: #32164a;
+  padding: 9px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
 }
 
 footer {
@@ -180,6 +204,7 @@ footer {
   <h2>💎 Gold Packages</h2>
 
   <div class="cards">
+
     <div class="card">
       <h3>500 Gold</h3>
       <p>Gold Package</p>
@@ -203,6 +228,7 @@ footer {
       <p>Gold Package</p>
       <button onclick="openOrder(5000)">Choose</button>
     </div>
+
   </div>
 
   <div id="orderBox">
@@ -223,10 +249,43 @@ footer {
   <h2>👑 Ranks</h2>
 
   <div class="cards">
-    <div class="card">
-      <h3>Ranks Coming Soon</h3>
-      <p>New ranks are coming to Fable Rise MC!</p>
+
+    <div class="card rank-card">
+      <h3>VIP</h3>
+      <p>VIP Rank</p>
+      <span class="soon">COMING SOON</span>
     </div>
+
+    <div class="card rank-card">
+      <h3>ELITE</h3>
+      <p>Elite Rank</p>
+      <span class="soon">COMING SOON</span>
+    </div>
+
+    <div class="card rank-card">
+      <h3>MYTH</h3>
+      <p>Myth Rank</p>
+      <span class="soon">COMING SOON</span>
+    </div>
+
+    <div class="card rank-card">
+      <h3>STORMMC</h3>
+      <p>StormMC Rank</p>
+      <span class="soon">COMING SOON</span>
+    </div>
+
+    <div class="card rank-card">
+      <h3>STORMMC+</h3>
+      <p>StormMC Plus Rank</p>
+      <span class="soon">COMING SOON</span>
+    </div>
+
+    <div class="card rank-card">
+      <h3>CUSTOM</h3>
+      <p>Custom Rank</p>
+      <span class="soon">COMING SOON</span>
+    </div>
+
   </div>
 </section>
 
@@ -235,12 +294,8 @@ footer {
 
   <div class="ip-box">
     <p>Join Fable Rise MC!</p>
-
-    <p id="serverIP">YOUR-SERVER-IP</p>
-
-    <button onclick="copyIP()">Copy IP</button>
-
-    <p id="copyMessage"></p>
+    <p id="serverIP">COMING SOON</p>
+    <span class="soon">SERVER ADDRESS COMING SOON</span>
   </div>
 </section>
 
@@ -277,24 +332,6 @@ function confirmOrder() {
 
   document.getElementById("orderMessage").textContent =
     "Backend is not connected yet. Please wait!";
-}
-
-function copyIP() {
-  const ip = document.getElementById("serverIP").textContent;
-
-  if (ip === "YOUR-SERVER-IP") {
-    document.getElementById("copyMessage").textContent =
-      "Server IP has not been added yet!";
-    return;
-  }
-
-  navigator.clipboard.writeText(ip).then(() => {
-    document.getElementById("copyMessage").textContent =
-      "IP Copied Successfully!";
-  }).catch(() => {
-    document.getElementById("copyMessage").textContent =
-      "Please copy the IP manually: " + ip;
-  });
 }
 </script>
 
