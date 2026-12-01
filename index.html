@@ -1,142 +1,302 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fable Rise MC | Gold Shop</title>
+<title>Fable Rise MC | Store</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#100d19;
-color:white;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-header{
-padding:22px;
-background:#191326;
-display:flex;
-justify-content:space-between;
-align-items:center;
-border-bottom:1px solid #68449a;
+
+body {
+  font-family: Arial, sans-serif;
+  background: #10091a;
+  color: white;
 }
-.logo{color:#c79aff;font-weight:bold}
-.hero{
-text-align:center;
-padding:65px 15px;
-background:linear-gradient(135deg,#35165b,#100d19);
+
+header {
+  text-align: center;
+  padding: 35px 15px;
+  background: linear-gradient(135deg,#210d38,#6425a0,#170c29);
+  border-bottom: 2px solid #b45cff;
 }
-.hero h1{font-size:38px;color:#d0a5ff}
-.hero p{color:#d4c5e8}
-.container{
-padding:25px 16px;
-max-width:900px;
-margin:auto;
+
+header h1 {
+  font-size: 32px;
+  color: #e5baff;
+  text-shadow: 0 0 15px #b45cff;
 }
-.packages{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:15px;
+
+header p {
+  margin-top: 10px;
+  color: #e3c9ff;
 }
-.package{
-background:#21182f;
-border:1px solid #68449a;
-border-radius:14px;
-padding:22px 10px;
-text-align:center;
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 18px 10px;
+  background: #190e25;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
-.coin{font-size:35px}
-.package h3{color:#d2aaff}
-.price{color:#c9b7df}
-button{
-background:#8b50ce;
-color:white;
-border:0;
-padding:12px 22px;
-border-radius:8px;
-font-weight:bold;
+
+nav a {
+  color: white;
+  text-decoration: none;
+  background: #542080;
+  padding: 11px 15px;
+  border-radius: 10px;
+  font-weight: bold;
 }
-footer{
-text-align:center;
-padding:25px;
-color:#9385a7;
+
+nav a:hover {
+  background: #a34ce0;
+}
+
+section {
+  padding: 35px 18px;
+  max-width: 900px;
+  margin: auto;
+}
+
+h2 {
+  color: #d9a4ff;
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 26px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+  gap: 15px;
+}
+
+.card {
+  background: linear-gradient(145deg,#28143b,#160d22);
+  border: 1px solid #873bc0;
+  border-radius: 15px;
+  padding: 22px 12px;
+  text-align: center;
+  box-shadow: 0 0 12px #7229a033;
+}
+
+.card h3 {
+  color: #e5c0ff;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #d2c0df;
+  margin-bottom: 15px;
+}
+
+button {
+  border: none;
+  background: linear-gradient(90deg,#782ac0,#bd61ff);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+#orderBox {
+  display: none;
+  margin-top: 22px;
+  background: #21132f;
+  border: 1px solid #a34ce0;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  margin: 15px 0;
+  border: 1px solid #a34ce0;
+  border-radius: 8px;
+  background: #120b1b;
+  color: white;
+}
+
+#orderMessage {
+  margin-top: 12px;
+  color: #dcb5ff;
+}
+
+.ip-box {
+  text-align: center;
+  background: #241333;
+  border: 1px solid #a34ce0;
+  padding: 25px 15px;
+  border-radius: 15px;
+}
+
+#serverIP {
+  color: #e3b9ff;
+  font-size: 18px;
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #190e25;
+  color: #bda6ce;
 }
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">FABLE RISE MC</div>
-<div>GOLD SHOP</div>
+  <h1>FABLE RISE MC</h1>
+  <p>WELCOME TO OUR OFFICIAL STORE</p>
 </header>
 
-<section class="hero">
-<h1>GOLD STORE</h1>
-<p>Upgrade Your Adventure</p>
-<p>Welcome to Fable Rise MC</p>
-<p>ip:shdocrafter.aternos.me</p>
+<nav>
+  <a href="#gold">Gold Packages</a>
+  <a href="#ranks">Ranks</a>
+  <a href="#ip">Server IP</a>
+</nav>
+
+<section id="gold">
+  <h2>💎 Gold Packages</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>500 Gold</h3>
+      <p>Gold Package</p>
+      <button onclick="openOrder(500)">Choose</button>
+    </div>
+
+    <div class="card">
+      <h3>1000 Gold</h3>
+      <p>Gold Package</p>
+      <button onclick="openOrder(1000)">Choose</button>
+    </div>
+
+    <div class="card">
+      <h3>2500 Gold</h3>
+      <p>Gold Package</p>
+      <button onclick="openOrder(2500)">Choose</button>
+    </div>
+
+    <div class="card">
+      <h3>5000 Gold</h3>
+      <p>Gold Package</p>
+      <button onclick="openOrder(5000)">Choose</button>
+    </div>
+  </div>
+
+  <div id="orderBox">
+    <h3>Confirm Your Package</h3>
+    <p id="selectedPackage"></p>
+
+    <input id="minecraftName"
+      type="text"
+      placeholder="Minecraft Username">
+
+    <button onclick="confirmOrder()">Confirm</button>
+
+    <p id="orderMessage"></p>
+  </div>
 </section>
 
-<main class="container">
-<h2>Gold Packages</h2>
-<div class="packages">
-<div class="package">
-<div class="coin">🪙</div>
-<h3>500 Gold</h3>
-<p class="price">Starter Pack</p>
-<button onclick="openOrder('500')">Choose</button>
-</div>
-<div class="package">
-<div class="coin">🪙</div>
-<h3>1000 Gold</h3>
-<p class="price">Silver Pack</p>
-<button onclick="openOrder('1000')">Choose</button>
-</div>
-<div class="package">
-<div class="coin">💰</div>
-<h3>2500 Gold</h3>
-<p class="price">Gold Pack</p>
-<button onclick="openOrder('2500')">Choose</button>
-</div>
-<div class="package">
-<div class="coin">💎</div>
-<h3>5000 Gold</h3>
-<p class="price">Diamond Pack</p>
-<button onclick="openOrder('5000')">Choose</button>
-</div>
-</div>
-</main>
+<section id="ranks">
+  <h2>👑 Ranks</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Ranks Coming Soon</h3>
+      <p>New ranks are coming to Fable Rise MC!</p>
+    </div>
+  </div>
+</section>
+
+<section id="ip">
+  <h2>🌐 Server IP</h2>
+
+  <div class="ip-box">
+    <p>Join Fable Rise MC!</p>
+
+    <p id="serverIP">YOUR-SERVER-IP</p>
+
+    <button onclick="copyIP()">Copy IP</button>
+
+    <p id="copyMessage"></p>
+  </div>
+</section>
 
 <footer>
-© 2026 Fable Rise MC
+  <p>© 2026 Fable Rise MC</p>
+  <p>Made for our community 💜</p>
 </footer>
-  <div id="orderBox" style="display:none; background:#21132f; padding:25px; border-radius:15px; margin:20px; color:white; text-align:center;">
-  <h2>Choose Your Gold Package</h2>
-  <p id="selectedPackage"></p>
-  <input id="minecraftName" type="text" placeholder="Minecraft Username"
-  style="padding:12px; width:90%; border-radius:8px; border:0;">
-  <br><br>
-  <button onclick="confirmOrder()"
-  style="padding:12px 25px; background:#a855f7; color:white; border:0; border-radius:8px;">
-  Confirm
-  </button>
-  <p id="orderMessage"></p>
-</div>
 
 <script>
-  function openOrder(amount) {
+let selectedGold = 0;
+
+function openOrder(amount) {
+  selectedGold = amount;
+
   document.getElementById("orderBox").style.display = "block";
-  document.getElementById("selectedPackage").textContent = amount + " Gold";
+  document.getElementById("selectedPackage").textContent =
+    amount + " Gold";
+
   document.getElementById("orderMessage").textContent = "";
+
+  document.getElementById("orderBox").scrollIntoView({
+    behavior: "smooth"
+  });
 }
+
 function confirmOrder() {
   const name = document.getElementById("minecraftName").value.trim();
+
   if (!name) {
-    document.getElementById("orderMessage").textContent = "Enter your Minecraft Username!";
+    document.getElementById("orderMessage").textContent =
+      "Enter your Minecraft Username!";
     return;
   }
+
   document.getElementById("orderMessage").textContent =
-    "Your order has been submitted! Your Gold request is awaiting confirmation.";
+    "Backend is not connected yet. Please wait!";
 }
-  </script>
+
+function copyIP() {
+  const ip = document.getElementById("serverIP").textContent;
+
+  if (ip === "YOUR-SERVER-IP") {
+    document.getElementById("copyMessage").textContent =
+      "Server IP has not been added yet!";
+    return;
+  }
+
+  navigator.clipboard.writeText(ip).then(() => {
+    document.getElementById("copyMessage").textContent =
+      "IP Copied Successfully!";
+  }).catch(() => {
+    document.getElementById("copyMessage").textContent =
+      "Please copy the IP manually: " + ip;
+  });
+}
+</script>
+
 </body>
 </html>
